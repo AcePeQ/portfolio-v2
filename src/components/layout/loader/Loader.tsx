@@ -6,6 +6,7 @@ import { useSetLoadingStatus } from "@/lib/stores/loaderStore"
 
 
 const circumference = 251.2
+const progressDuration = 1.25
 
 function Loader() {
   const setLoadingStatus = useSetLoadingStatus()
@@ -13,7 +14,7 @@ function Loader() {
 
   useEffect(() => {
     const controls = animate(0, 100, {
-      duration: 4,
+      duration: progressDuration,
       ease: "linear",
       onUpdate: (latest) => setDisplayPercentage(Math.floor(latest)),
     })
@@ -28,7 +29,7 @@ function Loader() {
   }, [displayPercentage, setLoadingStatus])
 
   return (
-    <motion.div exit={{ opacity: 0 }} className="fixed top-0 left-0 w-dvw h-dvh flex items-center justify-center no-doc-scroll z-10000 bg-background">
+    <motion.div exit={{ opacity: 0, transition: { duration: 0.25 } }} className="fixed top-0 left-0 w-dvw h-dvh flex items-center justify-center no-doc-scroll z-10000 bg-background">
       <div className="flex flex-col items-center w-25 xs:w-30 lg:w-40">
         <div className="relative w-25 h-25 xs:w-30 xs:h-30 lg:w-40 lg:h-40 mb-3">
           <svg className="w-full h-full" viewBox="0 0 100 100">
@@ -52,7 +53,7 @@ function Loader() {
               transform="rotate(-90 50 50)"
               initial={{ strokeDashoffset: circumference }}
               animate={{ strokeDashoffset: 0 }}
-              transition={{ duration: 4, ease: "linear" }}
+              transition={{ duration: progressDuration, ease: "linear" }}
               style={{ transition: "none" }}
             ></motion.circle>
           </svg>
